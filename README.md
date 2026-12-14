@@ -65,6 +65,6 @@ Coolify API on the public domain is behind the wall; use `http://127.0.0.1:8000/
 ## Secrets and host move
 
 Secret values are in the host's private credentials file, section "Single login". Never commit them.
-The Google OAuth client, Kharcha proxy secret and Coolify API token (expires 2026-12-04) are there.
+The Google OAuth client, Kharcha proxy secret and Coolify API token `claude-vps-agents` (no expiry, created 2026-12-14) are there.
 
 Tinyauth environment settings live in the Coolify DB. Keep `auth.chetan-vps.tech` on host moves; the Google OAuth redirect URI depends on it.
