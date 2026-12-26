@@ -13,12 +13,7 @@ Its container is `tinyauth-lo120rlfyooszyleguajps7c`.
 | Kharcha public domain | Tinyauth; password login remains a fallback |
 | Coolify public domain | Tinyauth, then Coolify login; Google login is enabled in Settings > Authentication |
 | Coolify `/webhooks/` | Public; no Tinyauth |
-| Umami dashboard | Tinyauth |
-| Uptime Kuma `kuma.chetan-vps.tech` | Tinyauth only; Kuma login off since 2026-11-07 |
-| Homepage `home.chetan-vps.tech` | Tinyauth |
-| Kuma `/api/push/` | Public; each URL holds its own push token |
 | ntfy `ntfy.chetan-vps.tech` | Public; ntfy login, deny-all default (agent vault `ntfy`) |
-| Umami `/script.js` and `/api/send` | Public; no Tinyauth |
 | `travel.chetan-vps.tech` | Public by design; share view needs access |
 | Kharcha tailnet `:8790` and machine paths | Unchanged; no Tinyauth |
 | Coolify tailnet `https://vps.bullhead-mine.ts.net:8000` | Bypasses Tinyauth; recovery path |
@@ -50,8 +45,8 @@ No valid Google session: Tinyauth redirects to Google login. Valid session: the 
 4. Save, then Redeploy.
 5. In a private window, open the app domain. Expect a redirect to `auth.chetan-vps.tech`.
 
-For a one-click service (no label field), add a router in `sso.yaml` instead. Copy `umami-sso`.
-Keep public paths, such as webhooks or tracking scripts, in a separate router with priority 1000 and no middleware.
+For a one-click service (no label field), add a router in `sso.yaml` instead. Copy `coolify-sso`, and add an `http.services` entry with the container URL.
+Keep public paths, such as webhooks, in a separate router with priority 1000 and no middleware.
 Never add Traefik middleware labels to the Tinyauth container. Coolify attached them to its own router, and every page returned 401.
 
 ## Recovery
